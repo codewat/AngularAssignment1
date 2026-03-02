@@ -1,0 +1,26 @@
+<section *ngIf="user$ | async as user">
+
+<div class="text-center mt-5 card shadow-sm mx-auto p-4 mb-5" style="width: 400px;">
+  <h3>Bio</h3>
+
+  <!-- View Mode -->
+  <p *ngIf="!editing">
+    {{ user.bio }}
+  </p>
+
+  <!-- Edit Mode -->
+  
+  <div *ngIf="editing">
+    
+    <textarea class="form-control" [(ngModel)]="newBio" rows="4" style="width: 100%;"></textarea>
+    <br>
+    <button (click)="saveBio()" class="btn btn-success m-2">Save</button>
+    <button (click)="cancelEdit(user)" class="btn btn-danger m-2">Cancel</button>
+  </div>
+  <div class="text-center">
+  <button *ngIf="!editing" (click)="startEdit(user)" class="btn btn-primary" style="width: 100px;">
+    Edit Bio
+  </button>
+  </div></div>
+
+</section>

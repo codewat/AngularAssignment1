@@ -1,0 +1,12 @@
+
+<div class="text-center card shadow-sm mt-5 mb-2 mx-auto pt-3" style="width: 150px;">
+<p>
+  Status:
+  <strong [class.text-success]="(isOnline$ | async)?.isOnline"
+          [class.text-danger]="!(isOnline$ | async)?.isOnline" class="fw-bold">
+          {{ (isOnline$ | async)?.isOnline ? 'Online' : 'Offline' }}</strong>
+</p>
+</div>
+<div class="text-center">
+<button class="btn btn-primary" (click)="toggle()">Toggle</button>
+</div>
